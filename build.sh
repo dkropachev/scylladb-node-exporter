@@ -89,7 +89,8 @@ fetch_release "$PROMU_URL" "$SRC_DIR/promu"
 # these modules also clears the remaining dependency CVEs reported by scanners.
 # Set PATCH_DEPS=0 to build the pristine upstream sources instead.
 if [ "${PATCH_DEPS:-1}" != "0" ]; then
-    XMODS=$(go list -m -f '{{.Path}}' all | grep '^golang.org/x/' || true)
+    ALL_MODS=$(go list -m -f '{{.Path}}' all)
+    XMODS=$(printf '%s\n' "$ALL_MODS" | grep '^golang.org/x/' || true)
     if [ -n "$XMODS" ]; then
         echo "Bumping dependencies to latest patched releases:"
         echo "$XMODS" | sed 's/^/  /'
