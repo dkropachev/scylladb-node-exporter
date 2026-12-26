@@ -7,7 +7,6 @@ User=scylla
 Group=scylla
 EnvironmentFile=/etc/default/scylla-node-exporter
 ExecStart=/opt/scylladb/node_exporter/node_exporter $SCYLLA_NODE_EXPORTER_ARGS
-ExecReload=/bin/kill -HUP $MAINPID
 TimeoutStopSec=20
 SendSIGKILL=no
 Restart=always
